@@ -1,0 +1,199 @@
+
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(const DansaniHealth());
+}
+
+class DansaniHealth extends StatelessWidget {
+  const DansaniHealth({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      title: 'Dansani Health',
+      theme: ThemeData(
+        useMaterial3: true,
+        colorSchemeSeed: const Color(0xFF00897B),
+        scaffoldBackgroundColor: const Color(0xFFF4F8F7),
+      ),
+      home: const HomePage(),
+    );
+  }
+}
+
+class HomePage extends StatelessWidget {
+  const HomePage({super.key});
+
+  final List<Map<String, dynamic>> categories = const [
+    {
+      'name': 'Mata Masu Ciki',
+      'english': 'Pregnant Women',
+      'icon': Icons.pregnant_woman,
+      'count': '10 Diseases',
+    },
+    {
+      'name': 'Yara',
+      'english': 'Children',
+      'icon': Icons.child_care,
+      'count': '10 Diseases',
+    },
+    {
+      'name': 'Tsofaffi',
+      'english': 'Elderly People',
+      'icon': Icons.elderly,
+      'count': '10 Diseases',
+    },
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        backgroundColor: const Color(0xFF00897B),
+        foregroundColor: Colors.white,
+        title: const Text(
+          'Dansani Health',
+          style: TextStyle(fontWeight: FontWeight.bold),
+        ),
+        actions: [
+          IconButton(
+            onPressed: () {},
+            icon: const Icon(Icons.info_outline),
+          ),
+        ],
+      ),
+      body: SingleChildScrollView(
+        padding: const EdgeInsets.all(18),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.all(22),
+              decoration: BoxDecoration(
+                gradient: const LinearGradient(
+                  colors: [
+                    Color(0xFF00897B),
+                    Color(0xFF26A69A),
+                  ],
+                ),
+                borderRadius: BorderRadius.circular(20),
+              ),
+              child: const Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Icon(Icons.health_and_safety,
+                      color: Colors.white, size: 45),
+                  SizedBox(height: 15),
+                  Text(
+                    'Welcome to Dansani Health',
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 22,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                  SizedBox(height: 8),
+                  Text(
+                    'Your health information companion.',
+                    style: TextStyle(color: Colors.white, fontSize: 15),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 25),
+            const Text(
+              'Zaɓi Rukunin Lafiya',
+              style: TextStyle(
+                fontSize: 21,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+            const SizedBox(height: 15),
+            ...categories.map((category) {
+              return Card(
+                elevation: 1,
+                margin: const EdgeInsets.only(bottom: 14),
+                child: ListTile(
+                  contentPadding: const EdgeInsets.all(15),
+                  leading: CircleAvatar(
+                    radius: 28,
+                    backgroundColor: const Color(0xFFE0F2F1),
+                    child: Icon(
+                      category['icon'] as IconData,
+                      color: const Color(0xFF00897B),
+                      size: 30,
+                    ),
+                  ),
+                  title: Text(
+                    category['name'] as String,
+                    style: const TextStyle(
+                      fontWeight: FontWeight.bold,
+                      fontSize: 17,
+                    ),
+                  ),
+                  subtitle: Text(
+                    '${category['english']}\n${category['count']}',
+                  ),
+                  isThreeLine: true,
+                  trailing: const Icon(Icons.arrow_forward_ios),
+                  onTap: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (_) => CategoryPage(
+                          category: category['name'] as String,
+                        ),
+                      ),
+                    );
+                  },
+                ),
+              );
+            }),
+            const SizedBox(height: 15),
+            const Text(
+              'Important Health Notice',
+              style: TextStyle(
+                fontWeight: FontWeight.bold,
+                fontSize: 18,
+              ),
+            ),
+            const SizedBox(height: 8),
+            const Text(
+              'This app provides health education only. '
+              'Always consult a qualified healthcare professional '
+              'for diagnosis and treatment.',
+              style: TextStyle(color: Colors.black54),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class CategoryPage extends StatelessWidget {
+  final String category;
+
+  const CategoryPage({super.key, required this.category});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(category),
+        backgroundColor: const Color(0xFF00897B),
+        foregroundColor: Colors.white,
+      ),
+      body: const Center(
+        child: Text(
+          'Za a saka cikakken bayanan cututtuka 10 a nan.',
+          textAlign: TextAlign.center,
+          style: TextStyle(fontSize: 17),
+        ),
+      ),
+    );
+  }
+}
